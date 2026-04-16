@@ -1,31 +1,24 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 import MovieList from "./components/MovieList";
 import Filter from "./components/Filter";
+import MovieDetails from "./components/MovieDetails";
+import Header from "./components/Header";
 
 function App() {
   const [movies, setMovies] = useState([
     {
+      id: 416,
       title: "Pirates of the Caribbean",
-      description: "Pirates of the Caribbean is a popular Disney media franchise, primarily a swashbuckling film series centered on the eccentric Captain Jack Sparrow (Johnny Depp) and his adventures in the 18th-century Caribbean. It blends fantasy, comedy, and adventure, featuring cursed pirates, supernatural threats, and iconic ship battles. The series began with The Curse of the Black Pearl",
-      posterURL: "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/bf51ebcf-ed41-40f2-b65d-a3cd5910adf7/compose?format=webp&width=2560",
+      description: "2003 ‧ Adventure/Action",
+      posterURL: "data:image/jpeg;base64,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",
       rating: 5,
+      trailer: "https://www.youtube.com",
     },
   ]);
 
   const [searchTitle, setSearchTitle] = useState("");
   const [searchRate, setSearchRate] = useState(0);
-
-  const [newMovie, setNewMovie] = useState({
-    title: "",
-    description: "",
-    posterURL: "",
-    rating: 0,
-  });
-
-  const addMovie = () => {
-    setMovies([...movies, newMovie]);
-    setNewMovie({ title: "", description: "", posterURL: "", rating: 0 });
-  };
 
   const filteredMovies = movies.filter(
     (m) =>
@@ -34,67 +27,26 @@ function App() {
   );
 
   return (
-    <div className="bg-gray-900 min-h-screen text-white p-6">
-      <h1 className="text-4xl font-bold text-center mb-6">
-         Movie App
-      </h1>
+    <Router>
+      <Header />
+      <Routes>
 
-      <Filter setSearchTitle={setSearchTitle} setSearchRate={setSearchRate} />
+        {/* HOME */}
+        <Route
+          path="/"
+          element={
+            <div className="p-6 bg-gray-900 min-h-screen text-white">
+              <Filter setSearchTitle={setSearchTitle} setSearchRate={setSearchRate} />
+              <MovieList movies={filteredMovies} />
+            </div>
+          }
+        />
 
-      {/* ADD MOVIE FORM */}
-      <div className="bg-gray-800 p-4 rounded-lg mt-6">
-        <h2 className="text-xl mb-3 font-semibold">Add Movie</h2>
+        {/* DETAILS */}
+        <Route path="/movie/:id" element={<MovieDetails movies={movies} />} />
 
-        <div className="grid gap-2">
-          <input
-            className="p-2 rounded bg-gray-700"
-            placeholder="Title"
-            value={newMovie.title}
-            onChange={(e) =>
-              setNewMovie({ ...newMovie, title: e.target.value })
-            }
-          />
-
-          <input
-            className="p-2 rounded bg-gray-700"
-            placeholder="Description"
-            value={newMovie.description}
-            onChange={(e) =>
-              setNewMovie({ ...newMovie, description: e.target.value })
-            }
-          />
-
-          <input
-            className="p-2 rounded bg-gray-700"
-            placeholder="Image URL"
-            value={newMovie.posterURL}
-            onChange={(e) =>
-              setNewMovie({ ...newMovie, posterURL: e.target.value })
-            }
-          />
-
-          <input
-            type="number"
-            className="p-2 rounded bg-gray-700"
-            placeholder="Rating"
-            value={newMovie.rating}
-            onChange={(e) =>
-              setNewMovie({ ...newMovie, rating: Number(e.target.value) })
-            }
-          />
-
-          <button
-            onClick={addMovie}
-            className="bg-blue-600 hover:bg-blue-700 p-2 rounded"
-          >
-            Add Movie
-          </button>
-        </div>
-      </div>
-
-      {/* MOVIES */}
-      <MovieList movies={filteredMovies} />
-    </div>
+      </Routes>
+    </Router>
   );
 }
 
